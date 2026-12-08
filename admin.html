@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | IslandLink242</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f8;
+    color: #17243b;
+}
+
+header {
+    background: #101e36;
+    color: white;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #d6ad55;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome p {
+    color: #687386;
+    margin-top: 8px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card, .section {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.stat-card h3 {
+    color: #687386;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.stat-card strong {
+    font-size: 27px;
+}
+
+.section {
+    margin-bottom: 25px;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd2dc;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+button {
+    background: #d6ad55;
+    color: #101e36;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c49a42;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5e8ed;
+}
+
+th {
+    color: #687386;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.note {
+    color: #687386;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+footer {
+    background: #101e36;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .stats, .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.site-logo {
+    width: 500px;
+    height: 200px;
+    object-fit: contain;
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="islandlink-logo.png" alt="IslandLink242" class="site-logo">
+    <a href="login.html">Sign Out</a>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Administrator Dashboard</h1>
+        <p>Manage packages, shipments, receipts and customer invoices.</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>Total Packages</h3>
+            <strong id="totalPackagesCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>In Transit</h3>
+            <strong id="inTransitCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Outstanding Invoices</h3>
+            <strong id="outstandingInvoicesCount">0</strong>
+        </div>
+    </section>
+
+    <!-- REGISTER PACKAGE -->
+
+    <section class="section">
+        <h2>Register New Package</h2>
+
+        <form id="packageForm" class="form-grid">
+
+            <div>
+                <label for="customerId">Select Customer</label>
+<select id="customerId" required>
+    <option value="">Loading customers...</option>
+</select>
+            </div>
+
+            <div>
+                <label for="trackingNumber">Tracking Number</label>
+                <input id="trackingNumber" placeholder="IL242-000128" required>
+            </div>
+
+            <div>
+                <label for="description">Package Description</label>
+                <input id="description" placeholder="Clothing, electronics..." required>
+            </div>
+
+            <div>
+                <label for="weight">Package Weight (lbs)</label>
+                <input id="weight" type="number" min="0.1" step="0.1" required>
+            </div>
+
+            <div class="full">
+                <label for="initialStatus">Package Status</label>
+                <select id="initialStatus">
+                    <option>Received at U.S. Warehouse</option>
+                    <option>Processed and Weighed</option>
+                    <option>Shipped to The Bahamas</option>
+                    <option>Arrived in Nassau</option>
+                    <option>Ready for Pickup/Delivery</option>
+                    <option>Completed</option>
+                </select>
+            </div>
+
+
+
+        <h2>Update Package Tracking</h2>
+
+        <form id="trackingForm" class="form-grid">
+
+            <div>
+                <label for="trackingUpdate">Tracking Number</label>
+                <input id="trackingUpdate" placeholder="IL242-000125" required>
+            </div>
+
+            <div>
+                <label for="status">New Status</label>
+                <select id="status">
+                    <option>Received at U.S. Warehouse</option>
+                    <option>Processed and Weighed</option>
+                    <option>Shipped to The Bahamas</option>
+                    <option>Arrived in Nassau</option>
+                    <option>Ready for Pickup/Delivery</option>
+                    <option>Completed</option>
+                </select>
+            </div>
+
+            <div class="full">
+                <label for="notes">Update Notes</label>
+                <textarea id="notes" placeholder="Enter additional shipment information"></textarea>
+            </div>
+
+            <div class="full">
+                <button type="submit">Update Package Status</button>
+            </div>
+
+        </form>
+    </section>
+
+    <!-- SHIPPING INVOICE -->
+
+    <section class="section">
+        <h2>Create Shipping Invoice</h2>
+
+        <form id="invoiceForm" class="form-grid">
+
+            <div>
+                <label for="invoiceCustomer">Customer ID</label>
+                <input id="invoiceCustomer" placeholder="IL242-001" required>
+            </div>
+
+            <div>
+                <label for="invoiceTracking">Tracking Number</label>
+                <input id="invoiceTracking" placeholder="IL242-000125" required>
+            </div>
+
+            <div>
+                <label for="shipping">Shipping Charge ($)</label>
+                <input id="shipping" type="number" min="0" step="0.01" value="0" required>
+            </div>
+
+            <div>
+                <label for="duty">Customs Duty ($)</label>
+                <input id="duty" type="number" min="0" step="0.01" value="0" required>
+            </div>
+
+            <div>
+                <label for="otherFees">Other Fees ($)</label>
+                <input id="otherFees" type="number" min="0" step="0.01" value="0" required>
+            </div>
+
+            <div>
+                <label for="paymentStatus">Payment Status</label>
+                <select id="paymentStatus">
+                    <option>Unpaid</option>
+                    <option>Partially Paid</option>
+                    <option>Paid</option>
+                </select>
+            </div>
+
+            <div class="full">
+                <label for="receipt">Upload Shipping Company Receipt</label>
+                <input type="file" id="receipt" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+
+            <div class="full">
+                <h3>Total Amount Due: $<span id="total">0.00</span></h3>
+            </div>
+
+            <div class="full">
+                <button type="submit">Create Invoice</button>
+            </div>
+
+        </form>
+
+        <p class="note">
+            The uploaded company receipt will support the customer's itemized invoice.
+        </p>
+    </section>
+
+
+<section class="section">
+    <h2>Manage Existing Invoices</h2>
+
+    <div class="form-grid">
+        <div>
+            <label for="manageInvoiceTracking">Invoice Tracking Number</label>
+            <input
+                id="manageInvoiceTracking"
+                type="text"
+                placeholder="IL242-000129"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="managePaymentStatus">Update Payment Status</label>
+            <select id="managePaymentStatus">
+                <option>Unpaid</option>
+                <option>Partially Paid</option>
+                <option>Paid</option>
+            </select>
+        </div>
+<div class="full">
+    <label>Customer's Preferred Payment Method</label>
+    <input
+        type="text"
+        id="customerPaymentMethod"
+        placeholder="Select an invoice to view payment method"
+        readonly
+    >
+</div>
+        <div class="full">
+            <button type="button" id="updateInvoicePayment">
+                Update Invoice Payment
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- CUSTOMER DIRECTORY -->
+<section class="section">
+    <h2>Customer Directory</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer Name</th>
+                    <th>IslandLink ID</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+            <tbody id="customerDirectoryBody">
+                <tr>
+                    <td colspan="4">Loading customers...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section> 
+
+    <!-- PACKAGE RECORDS -->
+
+    <section class="section">
+        <h2>Recent Package Records</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tracking Number</th>
+                        <th>Customer ID</th>
+                        <th>Weight</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>IL242-000125</td>
+                        <td>IL242-001</td>
+                        <td>8 lbs</td>
+                        <td>In Transit</td>
+                    </tr>
+
+                    <tr>
+                        <td>IL242-000126</td>
+                        <td>IL242-002</td>
+                        <td>5 lbs</td>
+                        <td>Received</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+<section class="section">
+    <h2>Manage Customer Packages</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tracking Number</th>
+                <th>Customer UID</th>
+                <th>Description</th>
+                <th>Weight</th>
+                <th>Status</th>
+                <th>Delivery Option</th>
+                <th>Payment Method</th>
+            </tr>
+        </thead>
+        <tbody id="adminPackagesTableBody">
+            <tr>
+                <td colspan="5">Loading packages...</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+</main>
+
+<footer>
+    IslandLink242 | Administrator Portal
+</footer>
+
+
+
+<script>
+const shipping = document.getElementById("shipping");
+const duty = document.getElementById("duty");
+const otherFees = document.getElementById("otherFees");
+const total = document.getElementById("total");
+
+function calculateTotal() {
+    const sum =
+        Number(shipping.value) +
+        Number(duty.value) +
+        Number(otherFees.value);
+
+    total.textContent = sum.toFixed(2);
+}
+
+[shipping, duty, otherFees].forEach(input => {
+    input.addEventListener("input", calculateTotal);
+});
+
+import("./firebase.js").then(async ({ db }) => {
+    const { collection, addDoc, serverTimestamp, getDocs, doc, updateDoc } =
+        await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
+
+    document.getElementById("packageForm")
+    .addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        try {
+           const packageData = {
+    customerId: document.getElementById("customerId").selectedOptions[0].dataset.customerId,
+    customerUid: document.getElementById("customerId").value.trim(),
+    trackingNumber: document.getElementById("trackingNumber").value,
+    description: document.getElementById("description").value,
+    weight: Number(document.getElementById("weight").value),
+    status: document.getElementById("initialStatus").value,
+
+    createdAt: serverTimestamp()
+};
+
+            await addDoc(collection(db, "packages"), packageData);
+
+            alert("Package successfully registered!");
+            this.reset();
+
+        } catch (error) {
+            console.error(error);
+            alert("Could not register package: " + error.message);
+        }
+    });
+    // Load registered customers into package registration dropdown
+const customerDropdown = document.getElementById("customerId");
+
+const dropdownCustomersSnapshot = await getDocs(collection(db, "customers"));
+
+customerDropdown.innerHTML = '<option value="">Select a customer</option>';
+
+dropdownCustomersSnapshot.forEach((customerDoc) => {
+    const customer = customerDoc.data();
+
+    const option = document.createElement("option");
+    option.value = customer.uid;
+option.dataset.customerId = customer.customerId || "";
+    const name = customer.fullName ||
+        `${customer.firstName || ""} ${customer.lastName || ""}`.trim();
+
+    option.textContent =
+        `${name || "Customer"} - ${customer.customerId || "No ID"}`;
+
+    customerDropdown.appendChild(option);
+});
+const packagesSnapshot = await getDocs(collection(db, "packages"));
+// Update dashboard statistics
+const totalPackages = packagesSnapshot.size;
+
+const inTransitPackages = packagesSnapshot.docs.filter((doc) =>
+    doc.data().status === "Shipped to The Bahamas"
+).length;
+
+document.getElementById("totalPackagesCount").textContent = totalPackages;
+document.getElementById("inTransitCount").textContent = inTransitPackages;
+
+// Count outstanding invoices
+const invoicesSnapshot = await getDocs(collection(db, "invoices"));
+
+const outstandingInvoices = invoicesSnapshot.docs.filter((doc) =>
+    doc.data().paymentStatus !== "Paid"
+).length;
+
+document.getElementById("outstandingInvoicesCount").textContent = outstandingInvoices;
+// Load Customer Directory
+const customersSnapshot = await getDocs(collection(db, "customers"));
+
+const customerDirectoryBody = document.getElementById("customerDirectoryBody");
+
+customerDirectoryBody.innerHTML = "";
+
+if (customersSnapshot.empty) {
+    customerDirectoryBody.innerHTML =
+        '<tr><td colspan="4">No customers registered.</td></tr>';
+} else {
+    customersSnapshot.forEach((customerDoc) => {
+        const customer = customerDoc.data();
+        const row = document.createElement("tr");
+
+        const values = [
+            customer.fullName || 
+                `${customer.firstName || ""} ${customer.lastName || ""}`.trim() ||
+                "Not provided",
+            customer.customerId || "Not assigned",
+            customer.email || "Not provided",
+            customer.phone || "Not provided"
+        ];
+
+        values.forEach((value) => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        customerDirectoryBody.appendChild(row);
+    });
+}
+const tableBody = document.getElementById("adminPackagesTableBody");
+
+tableBody.innerHTML = "";
+
+if (packagesSnapshot.empty) {
+    tableBody.innerHTML = '<tr><td colspan="5">No packages found.</td></tr>';
+} else {
+    packagesSnapshot.forEach((packageDoc) => {
+        const packageData = packageDoc.data();
+        const row = document.createElement("tr");
+
+        const values = [
+    packageData.trackingNumber || "",
+    packageData.customerUid || "",
+    packageData.description || "",
+    (packageData.weight ?? "") + " lbs"
+];
+
+values.forEach((value) => {
+    const cell = document.createElement("td");
+    cell.textContent = value;
+    row.appendChild(cell);
+});
+
+const statusCell = document.createElement("td");
+
+const statusSelect = document.createElement("select");
+
+const statuses = [
+    "Received at U.S. Warehouse",
+    "Processed / Weighed",
+    "Shipped to The Bahamas",
+    "Arrived in Nassau",
+    "Ready for Pickup/Delivery",
+    "Completed"
+];
+
+statuses.forEach((status) => {
+    const option = document.createElement("option");
+    option.value = status;
+    option.textContent = status;
+    statusSelect.appendChild(option);
+});
+
+statusSelect.value = packageData.status || statuses[0];
+
+const updateButton = document.createElement("button");
+updateButton.textContent = "Update Status";
+
+updateButton.addEventListener("click", async () => {
+    try {
+        await updateDoc(doc(db, "packages", packageDoc.id), {
+            status: statusSelect.value,
+            updatedAt: serverTimestamp()
+        });
+await addDoc(collection(db, "trackingUpdates"), {
+    trackingNumber: packageData.trackingNumber,
+    customerUid: packageData.customerUid,
+    status: statusSelect.value,
+    timestamp: serverTimestamp()
+});
+        alert("Package status updated successfully!");
+    } catch (error) {
+        console.error(error);
+        alert("Could not update status: " + error.message);
+    }
+});
+
+statusCell.appendChild(statusSelect);
+statusCell.appendChild(updateButton);
+row.appendChild(statusCell);
+const deliveryCell = document.createElement("td");
+deliveryCell.textContent = packageData.deliveryOption || "Not selected";
+row.appendChild(deliveryCell);
+const matchingInvoice = invoicesSnapshot.docs.find((invoiceDoc) =>
+    invoiceDoc.data().trackingNumber === packageData.trackingNumber
+);
+
+const paymentMethodCell = document.createElement("td");
+paymentMethodCell.textContent =
+    matchingInvoice?.data().paymentMethod || "Not selected";
+
+row.appendChild(paymentMethodCell);
+
+tableBody.appendChild(row);
+        });
+     }
+});
+
+
+
+document.getElementById("invoiceForm")
+.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    try {
+        const { db } = await import("./firebase.js");
+
+        const { collection, addDoc, serverTimestamp } =
+            await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
+
+        const shipping = Number(document.getElementById("shipping").value);
+        const duty = Number(document.getElementById("duty").value);
+        const otherFees = Number(document.getElementById("otherFees").value);
+
+        const totalDue = shipping + duty + otherFees;
+
+        const invoiceData = {
+            invoiceNumber: "IL242-INV-" + Date.now(),
+            customerId: document.getElementById("invoiceCustomer").value.trim(),
+            trackingNumber: document.getElementById("invoiceTracking").value.trim(),
+            shippingCharges: shipping,
+            customsDuty: duty,
+            otherFees: otherFees,
+            totalDue: totalDue,
+            paymentStatus: document.getElementById("paymentStatus").value,
+            createdAt: serverTimestamp()
+        };
+
+        await addDoc(collection(db, "invoices"), invoiceData);
+
+        alert("Shipping invoice created successfully!");
+        this.reset();
+
+    } catch (error) {
+        console.error(error);
+        alert("Could not create invoice: " + error.message);
+    }
+});
+document.getElementById("updateInvoicePayment")
+.addEventListener("click", async () => {
+    try {
+        const { db } = await import("./firebase.js");
+
+        const {
+            collection,
+            query,
+            where,
+            getDocs,
+            doc,
+            updateDoc,
+            serverTimestamp
+        } = await import(
+            "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+        );
+
+        const trackingNumber =
+            document.getElementById("manageInvoiceTracking").value.trim();
+
+        const paymentStatus =
+            document.getElementById("managePaymentStatus").value;
+
+        if (!trackingNumber) {
+            alert("Please enter an invoice tracking number.");
+            return;
+        }
+
+        const invoicesQuery = query(
+            collection(db, "invoices"),
+            where("trackingNumber", "==", trackingNumber)
+        );
+
+        const invoiceSnapshot = await getDocs(invoicesQuery);
+
+        if (invoiceSnapshot.empty) {
+            alert("No invoices found for this tracking number.");
+            return;
+        }
+const paymentMethodField = document.getElementById("customerPaymentMethod");
+
+const selectedInvoice = invoiceSnapshot.docs[0].data();
+
+paymentMethodField.value = selectedInvoice.paymentMethod || "Not selected";
+        for (const invoiceDoc of invoiceSnapshot.docs) {
+            await updateDoc(doc(db, "invoices", invoiceDoc.id), {
+                paymentStatus: paymentStatus,
+                updatedAt: serverTimestamp()
+            });
+        }
+
+        alert("Invoice payment status updated successfully!");
+
+    } catch (error) {
+        console.error(error);
+        alert("Could not update payment status: " + error.message);
+    }
+});
+</script>
+
+</body>
+</html>

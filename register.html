@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | IslandLink242</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f8;
+            color: #17243b;
+        }
+
+        header, footer {
+            background: #101e36;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #d6ad55;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            padding: 45px 15px;
+        }
+
+        .register-box {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px #00000012;
+        }
+
+        h1, .intro {
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            color: #687386;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd2dc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 6px;
+            background: #d6ad55;
+            color: #101e36;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        a {
+            color: #17243b;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+        }
+
+        @media (max-width: 500px) {
+            .register-box {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">IslandLink<span>242</span></div>
+</header>
+
+<main class="container">
+    <section class="register-box">
+
+        <h1>Create Your Account</h1>
+        <p class="intro">Join IslandLink242 today!</p>
+
+        <form id="registerForm">
+
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName"
+                placeholder="Enter first name" required>
+
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName"
+                placeholder="Enter last name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                placeholder="Enter email address" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone"
+                placeholder="Enter phone number" required>
+
+            <label for="password">Create Password</label>
+            <input type="password" id="password"
+                placeholder="Create password" minlength="6" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword"
+                placeholder="Confirm password" minlength="6" required>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <div class="links">
+            Already have an account?
+            <a href="login.html"><strong>Sign In</strong></a>
+            <br><br>
+            <a href="index.html">← Back to Homepage</a>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    IslandLink242 | Connecting the USA to The Bahamas
+</footer>
+
+<script type="module">
+import {
+  auth,
+  db,
+  createUserWithEmailAndPassword
+} from "./firebase.js";
+
+import {
+  doc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+document.getElementById("registerForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const firstName = document.getElementById("firstName").value.trim();
+  const lastName = document.getElementById("lastName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+
+  if (password !== confirmPassword) {
+    alert("Passwords do not match.");
+    return;
+  }
+
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const customerId = "IL242-" + result.user.uid.slice(0, 6).toUpperCase();
+
+    await setDoc(doc(db, "customers", result.user.uid), {
+      firstName,
+      lastName,
+      email,
+      phone,
+      customerId,
+      uid: result.user.uid,
+      createdAt: new Date()
+    });
+
+    alert("Account created successfully! Your Customer ID is " + customerId);
+    window.location.href = "dashboard.html";
+
+  } catch (error) {
+    console.error(error);
+    alert("Registration failed: " + error.message);
+  }
+});
+</script>
+
+
+</body>
+</html>

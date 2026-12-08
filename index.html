@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IslandLink242 | Freight Forwarding</title>
+<style>
+    /* Your existing CSS stays here */
+
+    .site-logo {
+        width: 400px;
+        height: 150px;
+        object-fit: contain;
+        display: block;
+    }
+</style>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+            color: #17243b;
+        }
+
+        header {
+            background: #101e36;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #d6ad55;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+        }
+
+        .hero {
+            background: #101e36;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #d6ad55;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #d6ad55;
+            color: #101e36;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .services {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .service-card h3 {
+            color: #b18a37;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            background: #101e36;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="IslandLink-logo.png" alt="IslandLink242" class="site-logo">
+<div class="logo">
+    <img src="IslandLink-logo.png" alt="IslandLink242" class="site-logo">
+</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="tracking.html">Track Package</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Your Packages. <span>Your Island.</span></h1>
+
+        <p>
+            Shop in the USA. Track every step.
+            Receive your packages in The Bahamas.
+        </p>
+
+        <a href="login.html" class="button">
+    Access Your Account
+</a>
+
+<a href="register.html" class="button">
+    Create an Account
+</a>
+    </section>
+
+    <section class="services">
+        <h2>Our Services</h2>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <h3>Package Receiving</h3>
+                <p>
+                    Receive your online purchases
+                    at our designated US warehouse.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Package Tracking</h3>
+                <p>
+                    Follow your package as it moves
+                    from the USA to The Bahamas.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Shipping & Customs</h3>
+                <p>
+                    View your shipping charges,
+                    customs duties and invoices.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>IslandLink242 | Connecting the USA to The Bahamas</p>
+        <p>© 2026 IslandLink242. All rights reserved.</p>
+    </footer>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyBeZC0KPI4WeLnceoYhS0RC13sH_zpazeM",
+    authDomain: "islandlink242.firebaseapp.com",
+    projectId: "islandlink242",
+    storageBucket: "islandlink242.firebasestorage.app",
+    messagingSenderId: "902222952467",
+    appId: "1:902222952467:web:4e3f0ad86c61df915e27e6"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+</script>
+</body>
+</html>
